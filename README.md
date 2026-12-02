@@ -24,10 +24,36 @@ See the [attribution and MIT notice](skills/security-audit/references/upstream-l
 
 ## TStack skills
 
-The pinned [TStack submodule](sources/tstack) supplies `babysit-pr`, `council`,
-`file-pr`, `full-send`, `full-stop`, `leaving-pr-comments`, `modernize`,
-`sol-loop`, and `takeover`. The `skills/` directory links to these upstream
-skills alongside the custom ones.
+The TStack submodule lives at `sources/tstack`. In a Git checkout, `skills/`
+contains the custom skills and symbolic links to the TStack skills below. The
+GitHub links open the [pinned TStack revision] directly upstream.
+
+| Skill | When to use it | Dependency or limit |
+| --- | --- | --- |
+| [babysit-pr] | Follow PR checks and reviews. | Uses the T3 Code watcher or the Python-based `pr-wait` script. The script's default readiness mode expects Greptile or Macroscope. |
+| [council] | Get feedback from three model providers. | Requires access to all three selected providers. |
+| [file-pr] | Open a PR with a concise description. | Needs GitHub access and a published branch. |
+| [full-send] | Finish, verify, and merge a PR. | Depends on Sol review and permission to publish and merge. |
+| [full-stop] | Bring a PR to merge readiness for user handoff. | Depends on Sol review and permission to publish. |
+| [leaving-pr-comments] | Attribute agent-written GitHub comments. | Posting requires authorization. |
+| [modernize] | Reassess and rebase an older PR. | Updating a rebased PR branch requires a lease-protected force push. |
+| [sol-loop] | Review changes iteratively with GPT Sol. | Requires Sol delegation. |
+| [takeover] | Continue an existing PR, branch, or thread. | Needs access to the original work and any unpublished changes in scope. |
+
+[pinned TStack revision]: https://github.com/t3dotgg/tstack/tree/1085050f3baed1ac724caa4a8166145fb2ac88af
+[babysit-pr]: https://github.com/t3dotgg/tstack/tree/1085050f3baed1ac724caa4a8166145fb2ac88af/skills/babysit-pr
+[council]: https://github.com/t3dotgg/tstack/tree/1085050f3baed1ac724caa4a8166145fb2ac88af/skills/council
+[file-pr]: https://github.com/t3dotgg/tstack/tree/1085050f3baed1ac724caa4a8166145fb2ac88af/skills/file-pr
+[full-send]: https://github.com/t3dotgg/tstack/tree/1085050f3baed1ac724caa4a8166145fb2ac88af/skills/full-send
+[full-stop]: https://github.com/t3dotgg/tstack/tree/1085050f3baed1ac724caa4a8166145fb2ac88af/skills/full-stop
+[leaving-pr-comments]: https://github.com/t3dotgg/tstack/tree/1085050f3baed1ac724caa4a8166145fb2ac88af/skills/leaving-pr-comments
+[modernize]: https://github.com/t3dotgg/tstack/tree/1085050f3baed1ac724caa4a8166145fb2ac88af/skills/modernize
+[sol-loop]: https://github.com/t3dotgg/tstack/tree/1085050f3baed1ac724caa4a8166145fb2ac88af/skills/sol-loop
+[takeover]: https://github.com/t3dotgg/tstack/tree/1085050f3baed1ac724caa4a8166145fb2ac88af/skills/takeover
+
+Repository and host permissions govern commits, pushes, comments, and merges
+in these workflows. Apply the steps those permissions allow and report where
+the workflow stops.
 
 ## Installation
 
@@ -41,6 +67,8 @@ Run the installer:
     ./install.sh
 
 The installer creates links in `~/.agents/skills` and `~/.gemini/config/skills`.
+It also initializes TStack in clones created without `--recurse-submodules`.
+GitHub source ZIPs omit the TStack submodule contents.
 Keep the checkout at the same path so the links continue to work.
 
 Run `./install.sh --check` to check both installation directories without
@@ -56,9 +84,13 @@ recorded revision and links any newly added skills.
     git pull
     ./install.sh
 
-To move TStack to a newer upstream revision when maintaining this repository:
+To update the pinned TStack revision as a maintainer:
 
     git submodule update --remote sources/tstack
+    git -C sources/tstack rev-parse HEAD
+
+Update the TStack links above to match the new commit, then stage
+`sources/tstack` and `README.md` together.
 
 ## Feedback and contact
 
