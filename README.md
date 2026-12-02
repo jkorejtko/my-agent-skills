@@ -95,4 +95,5 @@ Update the TStack links above to match the new commit, then stage
 ## Feedback and contact
 
 - [Report a bug or suggest a skill](https://github.com/jkorejtko/my-agent-skills/issues)
+- [Personal website](https://www.korejtko.dev/)
 - [Connect with me on LinkedIn](https://www.linkedin.com/in/ji%C5%99%C3%AD-korejtko-a21916107/)
