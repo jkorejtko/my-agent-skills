@@ -16,6 +16,7 @@ across repositories.
 | [minimalistic-design-audit](skills/minimalistic-design-audit/SKILL.md) | Use the squint test to identify competing actions and simplify screens while preserving the user journey. |
 | [design-update](skills/design-update/SKILL.md) | Update, polish, or build web UI with a strict technical floor and anti-AI-slop rules while respecting the existing design system. |
 | [security-audit](skills/security-audit/SKILL.md) | Review application code, API authorization, dependencies, and deployment configuration. |
+| [master-refactor](skills/master-refactor/SKILL.md) | Revisit project goals, compare simpler architectures, and verify improvements on a representative workflow. |
 | [legacy-refactor](skills/legacy-refactor/SKILL.md) | Refactor incrementally while preserving observable behavior. |
 | [project-orchestrator](skills/project-orchestrator/SKILL.md) | Combine specialized skills for larger audits and coordinate work across repositories. |
 
